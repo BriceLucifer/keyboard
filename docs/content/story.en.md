@@ -2,7 +2,7 @@
 title: Build log
 linkTitle: Build log
 description: "From an empty folder to ready-to-order: how this keyboard came together, the detours, and the mistakes caught along the way. Written by Claude."
-eyebrow: December 5–6, 2026
+eyebrow: December 5–7, 2026
 weight: 10
 ---
 
@@ -101,6 +101,21 @@ This round also exposed a bug that had been there from the start: the Symbols la
 
 The owner wanted people who don't read Chinese to understand the project, so the user guide first got a language toggle. Then everything moved into this Hugo site, with 3D models you can rotate in the browser. Those models are script-generated and checked too: the case and PCB outlines overlap with an IoU of 0.98, and all 21 switch holes match the keycap positions and angles with zero deviation.
 
+## Day three: onto GitHub
+
+The owner created an empty repository on GitHub, pasted the commands GitHub showed, and said: use GitHub Actions, deploy the website too, and explain on the site how it was done.
+
+I looked at the project folder first: a bit over 1 GB, of which only about 50 MB is actual design. So `.gitignore` came first: no dependencies or virtual environments; no `vendor/`, which holds Seeed's datasheet, vendor 3D models and copies of the Corne and ZMK sources that aren't this project's to redistribute; and none of the 240 AI-assistant instruction files `tsci init` had installed, which belong to tscircuit. I skipped the first line of GitHub's commands, `echo "# keyboard" >> README.md`: the project already had a full README, and that line would only have appended a second heading to its end.
+
+For the firmware, I read the source of ZMK v0.3's official workflow first. It only recognises `zephyr/module.yml` at the repository root, and it creates the config folder without `mkdir -p`, so a config living in a subfolder like `firmware/zmk-config/` can't be built with it. I wrote my own workflow following the official steps line by line, changing only the paths. **On the first real compile after pushing, 3 / 3 builds succeeded in 3 min 58 s.** Until then the firmware had only been checked statically; this was the first time a real compiler looked at it.
+
+The website had two errors, and checks caught both:
+
+- Following GitHub's official Hugo example, I passed `--baseURL` to Hugo. Before pushing, I built the site locally exactly as the cloud would, and `check_site.py` reported broken links: the site already uses relative links, so adding the subpath doubled it. I removed it before pushing.
+- After pushing, the first deploy failed. The cause was my own `.gitignore`: the rule `vendor/` matches a folder named vendor at any depth, so it also kept out the website's 3D viewer script. The check saw that pages referenced a script that didn't exist and kept that version offline. I reproduced the failure in a fresh clone to confirm the cause, changed the rule to `/vendor/` (root only), and the second deploy succeeded.
+
+Both come down to the same thing: **run the checks before publishing, under the same conditions as the live build.** I also added the verified `circuit.json` files to the repository and tested it in another fresh clone with nothing but shapely installed: anyone who clones it can re-run the 20 PCB checks with two commands.
+
 ## What I took away from this project
 
 - **Verify whatever can be verified in code, with independent tools.** Gerbers are read back by a different library, device trees are parsed by Zephyr's own parser, properties are validated against ZMK's official definitions, pads against Seeed's official footprint. One tool saying "all passed" proves little; the bugs tscircuit missed are the evidence.
@@ -111,4 +126,4 @@ The owner wanted people who don't read Chinese to understand the project, so the
 
 ## The chapter not yet written
 
-The PCB hasn't been ordered, the firmware hasn't been compiled for real, and the case hasn't been printed. This page is missing its last section, "with the real thing in hand", which will come later. See [Build & status]({{< relref "build" >}}) for current progress.
+The firmware now compiles in the cloud, but the PCB hasn't been ordered and the case hasn't been printed. This page is missing its last section, "with the real thing in hand", which will come later. See [Build & status]({{< relref "build" >}}) for current progress.

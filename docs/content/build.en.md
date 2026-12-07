@@ -8,15 +8,14 @@ weight: 70
 ## Status
 
 {{< note ok >}}
-**Done**: layout, PCB (20 checks passing), production files (cross-checked), case (checks passing), firmware config (21 checks passing), and this documentation site.
+**Done**: layout, PCB (20 checks passing), production files (cross-checked), case (checks passing), firmware config (21 checks passing), **a real firmware build in GitHub's cloud (3 / 3 succeeded)**, and this documentation site (published automatically to GitHub Pages). See [GitHub automation]({{< relref "github" >}}) for how.
 {{< /note >}}
 
 Still to do, in order:
 
-1. **A real firmware build**: create a GitHub repository, push `firmware/zmk-config/`, and confirm that Actions produces `nexus42_left`, `nexus42_right` and `settings_reset`.
-2. **Order the PCBs from JLCPCB**: after uploading, confirm part rotations in the placement preview, especially diode direction (see [PCB]({{< relref "pcb" >}})).
-3. **Print the case**: switch-fit test strip first, pick the hole size, then the top shell, bottom plate and tenting stand (see [Case]({{< relref "case" >}})).
-4. **Buy parts**:
+1. **Order the PCBs from JLCPCB**: after uploading, confirm part rotations in the placement preview, especially diode direction (see [PCB]({{< relref "pcb" >}})).
+2. **Print the case**: switch-fit test strip first, pick the hole size, then the top shell, bottom plate and tenting stand (see [Case]({{< relref "case" >}})).
+3. **Buy parts**:
    | Item | Qty | Notes |
    |---|---|---|
    | MX blue switches | about 45 | Hot-swap, 3-pin or 5-pin both fine |
@@ -25,7 +24,7 @@ Still to do, in order:
    | M2×8 self-tapping screws | 10 | 5 per half |
    | Rubber feet | a few | |
    | Rectangle (app) | | Free; needed for window tiling on the System layer |
-5. **Assemble, flash, test**: re-check battery polarity before plugging in; test all 42 keys; measure Bluetooth range, which way the switch turns on, whether USB plugs in fully, and switch fit; tap Caps Lock 20 times quickly and confirm it switches every time; type a mix of English, pinyin and code quickly and watch for misfires.
+4. **Assemble, flash, test**: re-check battery polarity before plugging in; test all 42 keys; measure Bluetooth range, which way the switch turns on, whether USB plugs in fully, and switch fit; tap Caps Lock 20 times quickly and confirm it switches every time; type a mix of English, pinyin and code quickly and watch for misfires.
 
 **Later, optional**: dongle mode (a third XIAO as a "2.4G" receiver); a second PCB revision based on how it actually feels.
 
@@ -65,12 +64,13 @@ case/
   output/nexus/         STL files
 firmware/
   gen_zmk.py            generates the ZMK config + checks (edit KEYMAP here)
-  zmk-config/           the ZMK config to push to GitHub for building
+  zmk-config/           the ZMK config, compiled by GitHub Actions on push
 docs/                   this site (Hugo)
   gen_assets.py         keymap diagrams, images, 3D models + checks
   check_site.py         post-build checks: page pairs, internal links, no Chinese in English pages
   content/              pages in Chinese and English
-vendor/                 references (official Corne files, Seeed footprints and models, ZMK headers, …)
+vendor/                 references (official Corne files, Seeed footprints and models, ZMK headers, …; not in the repository)
+.github/workflows/      run on push when their folders change: firmware.yml builds the firmware, pages.yml publishes this site
 ```
 
 ## How this site is built
@@ -81,6 +81,8 @@ hugo server -s docs                     # local preview: open the address it pri
 hugo -s docs                            # build into docs/public/, then put that folder on any static host
 .venv/bin/python docs/check_site.py     # check page pairs, links and translation
 ```
+
+Once pushed to GitHub, the site is built, checked and published by GitHub Actions, and the firmware is compiled in the cloud too; see [GitHub automation]({{< relref "github" >}}).
 
 - No external theme: templates are in `docs/layouts/`, styles in `docs/assets/css/main.css`;
 - the 3D viewer is Google's open-source `<model-viewer>` (v4.4.0, Apache-2.0), kept in `docs/static/vendor/` with no external network dependency;

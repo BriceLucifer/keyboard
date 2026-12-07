@@ -1,0 +1,2 @@
+{{- /* 数字卡片：每行 "数字|说明" / stat tiles: one "value|caption" per line */ -}}
+<div class="stats">{{ range split (trim .Inner "\n ") "\n" }}{{ with trim . " " }}{{ $p := split . "|" }}<div><b>{{ index $p 0 }}</b><span>{{ index $p 1 | markdownify }}</span></div>{{ end }}{{ end }}</div>

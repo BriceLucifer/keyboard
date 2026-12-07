@@ -8,15 +8,14 @@ weight: 70
 ## 进度
 
 {{< note ok >}}
-**已完成**：布局、PCB（20 项检查通过）、生产文件（验算通过）、外壳（检查通过）、固件配置（21 项检查通过）、这个文档站。
+**已完成**：布局、PCB（20 项检查通过）、生产文件（验算通过）、外壳（检查通过）、固件配置（21 项检查通过）、**固件在 GitHub 云端真正编译成功（3 / 3）**、这个文档站（已自动发布到 GitHub Pages）。经过见 [GitHub 自动化]({{< relref "github" >}})。
 {{< /note >}}
 
 还差的，按顺序：
 
-1. **固件真正编译一次**：在 GitHub 建仓库，推上 `firmware/zmk-config/`，确认 Actions 编译出 `nexus42_left`、`nexus42_right`、`settings_reset` 三个文件。
-2. **嘉立创下单 PCB**：上传后在贴片预览里确认元件角度，重点看二极管方向（见 [PCB]({{< relref "pcb" >}})）。
-3. **打印外壳**：先打轴孔测试条，选好孔径，再打上壳、底板和侧翻底座（见[外壳]({{< relref "case" >}})）。
-4. **采购**：
+1. **嘉立创下单 PCB**：上传后在贴片预览里确认元件角度，重点看二极管方向（见 [PCB]({{< relref "pcb" >}})）。
+2. **打印外壳**：先打轴孔测试条，选好孔径，再打上壳、底板和侧翻底座（见[外壳]({{< relref "case" >}})）。
+3. **采购**：
    | 东西 | 数量 | 备注 |
    |---|---|---|
    | MX 青轴 | 45 左右 | 热插拔，三脚或五脚都行 |
@@ -25,7 +24,7 @@ weight: 70
    | M2×8 自攻螺丝 | 10 | 每边 5 颗 |
    | 防滑脚垫 | 若干 | |
    | Rectangle（软件） | | 免费，系统层的窗口分屏要用 |
-5. **组装、刷固件、测试**：插电池前再核对一次极性；逐个测 42 个键；实测蓝牙距离、开关哪边是开、USB 能不能插到底、轴孔松紧；快速点 Caps Lock 切中英 20 次，看每次都切；快速混打英文、拼音和代码，看有没有误触。
+4. **组装、刷固件、测试**：插电池前再核对一次极性；逐个测 42 个键；实测蓝牙距离、开关哪边是开、USB 能不能插到底、轴孔松紧；快速点 Caps Lock 切中英 20 次，看每次都切；快速混打英文、拼音和代码，看有没有误触。
 
 **以后可选**：接收器模式（第三块 XIAO 当“2.4G”接收器）；根据实际手感出第二版 PCB。
 
@@ -65,12 +64,13 @@ case/
   output/nexus/         STL
 firmware/
   gen_zmk.py            生成 ZMK 配置 + 检查（改键改这里的 KEYMAP）
-  zmk-config/           推到 GitHub 编译的 ZMK 配置
+  zmk-config/           ZMK 配置，推到 GitHub 后自动编译
 docs/                   这个站点（Hugo）
   gen_assets.py         生成键位图、图片、3D 模型 + 检查
   check_site.py         构建后检查：中英页面对应、站内链接、英文页无中文
   content/              中英文页面
-vendor/                 参考资料（Corne 官方文件、Seeed 封装和模型、ZMK 头文件等）
+vendor/                 参考资料（Corne 官方文件、Seeed 封装和模型、ZMK 头文件等；不随仓库分发）
+.github/workflows/      推送后按改动自动运行：firmware.yml 编译固件，pages.yml 发布这个网站
 ```
 
 ## 这个站点怎么构建
@@ -81,6 +81,8 @@ hugo server -s docs                     # 本机预览：浏览器打开它给�
 hugo -s docs                            # 构建到 docs/public/，整个目录放到任意静态托管即可
 .venv/bin/python docs/check_site.py     # 检查中英页面、链接、翻译
 ```
+
+推到 GitHub 以后，网站由 GitHub Actions 自动构建、检查并发布，固件也在云端自动编译，见 [GitHub 自动化]({{< relref "github" >}})。
 
 - 不依赖外部主题，模板在 `docs/layouts/`，样式在 `docs/assets/css/main.css`；
 - 3D 查看器是 Google 开源的 `<model-viewer>`（v4.4.0，Apache-2.0），放在 `docs/static/vendor/`，不依赖外部网络；

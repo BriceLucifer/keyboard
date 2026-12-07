@@ -18,7 +18,7 @@ def chk(c, msg):
 pages = sorted(p for p in PUB.rglob("index.html") if "/zh/" not in str(p.relative_to(PUB).as_posix() + "/")[:4])
 en = {p.relative_to(PUB / "en").parent.as_posix() for p in PUB.glob("en/**/index.html")}
 zh = {p.relative_to(PUB).parent.as_posix() for p in PUB.glob("**/index.html") if not p.relative_to(PUB).as_posix().startswith(("en/", "zh/"))}
-chk(zh == en and len(zh) == 8, f"中英文页面一一对应：{len(zh)} / {len(en)} 页" + ("" if zh == en else f"，差异 {zh ^ en}"))
+chk(zh == en and len(zh) == 10, f"中英文页面一一对应：{len(zh)} / {len(en)} 页" + ("" if zh == en else f"，差异 {zh ^ en}"))
 bad, n = [], 0
 for f in PUB.rglob("*.html"):
     s = f.read_text()

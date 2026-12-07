@@ -50,12 +50,14 @@ Mac 的按键重复是 15ms 一次、按住 150ms 开始重复，所以**连发�
   故意写错一个属性名，这项检查会报错（已试过）
 - 左右两半的设备树用 Zephyr 官方 dtlib 解析通过
 
-**还没做的**：用 ZMK 真正编译一次。dtlib 能查语法和引用，但查不了 ZMK 的 Kconfig、驱动这些编译期问题。
+**已真正编译**：dtlib 只能查语法和引用，2026-12-07 推到 GitHub 后 ZMK v0.3 真正编译，3 / 3 全部成功。
 
 ## 编译（推荐 GitHub Actions，免费）
 
-1. 在 GitHub 新建一个仓库，把 `firmware/zmk-config/` 里的内容推上去
-2. Actions 自动编译，产出 `nexus42_left`（带 ZMK Studio）、`nexus42_right`、`settings_reset` 三个 `.uf2`
+1. 改 `firmware/zmk-config/`（一般是改 `gen_zmk.py` 后重新生成），推到 GitHub
+2. 仓库根目录的 `.github/workflows/firmware.yml` 自动编译，产出 `nexus42_left`（带 ZMK Studio）、`nexus42_right`、`settings_reset` 三个 `.uf2`：
+   [Actions](https://github.com/BriceLucifer/keyboard/actions) → Firmware (ZMK) → 最新一次成功的运行 → Artifacts 里的 `firmware`
+   （ZMK 官方模板要求配置在仓库根目录，这里在子目录，所以按官方步骤另写了一份 workflow，只改路径；`zmk-config/.github/` 里那份不会运行）
 
 ## 刷机
 

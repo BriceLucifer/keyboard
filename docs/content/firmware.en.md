@@ -76,13 +76,13 @@ All these rules were checked against the ZMK v0.3 source. For example, "a letter
 - every dual-role key and combo property name and value exists in ZMK v0.3's official definition files, and deliberately misspelling one makes the check fail (tested);
 - both halves' device trees parse with Zephyr's official dtlib.
 
-{{< note warn >}}
-**Not done yet**: a real ZMK compile. dtlib checks syntax and references, but can't catch Kconfig or driver problems that only show up at build time.
+{{< note ok >}}
+**Compiled for real**: dtlib only checks syntax and references, and can't catch Kconfig or driver problems that only show up at build time. After pushing to GitHub on 2026-12-07, ZMK v0.3 compiled it for the first time: left, right and settings_reset, **3 / 3 succeeded** in 3 min 58 s. See [GitHub automation]({{< relref "github" >}}) for how.
 {{< /note >}}
 
 ## Building and flashing
 
-1. Create a GitHub repository, push `firmware/zmk-config/`, and Actions builds three `.uf2` files: `nexus42_left` (with ZMK Studio), `nexus42_right` and `settings_reset`;
+1. whenever `firmware/zmk-config/` changes and is pushed to GitHub, Actions builds three `.uf2` files: `nexus42_left` (with ZMK Studio), `nexus42_right` and `settings_reset`. Open [Actions](https://github.com/BriceLucifer/keyboard/actions) → **Firmware (ZMK)** → the latest successful run → download `firmware` under Artifacts at the bottom;
 2. connect one half by USB and **double-tap the XIAO's reset button** (through the window in the bottom plate, with a toothpick); a USB drive appears;
 3. drag the matching `.uf2` onto it, and it reboots by itself;
 4. once both halves are flashed, pair **nexus42** in the Mac's Bluetooth settings.

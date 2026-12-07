@@ -4,8 +4,15 @@
 Seeed XIAO nRF52840 主控（蓝牙 + USB，自带锂电池充电）；嘉立创贴好全部元件，**免焊接**，只需插轴、装壳；
 ZMK 固件，Mac + Vim + Rime 键位（按这台 Mac 的按键重复、输入法设置调过）；外壳和侧翻底座 3D 打印。
 
-**文档站**：`docs/`（Hugo，中英双语）：项目介绍、制作经历、设计取舍、PCB / 外壳 / 固件详解、使用说明、复现与进度，PCB 和整把键盘都有可拖动的 3D 模型。
-本机预览：`hugo server -s docs`，浏览器打开它给的地址；构建：`hugo -s docs` → `docs/public/`，放到任意静态托管即可。
+**文档站**：<https://bricelucifer.github.io/keyboard/>（中文）· <https://bricelucifer.github.io/keyboard/en/>（English）
+源码在 `docs/`（Hugo）：AI 用代码设计电路、制作经历、设计取舍、PCB / 外壳 / 固件详解、使用说明、复现与进度、GitHub 自动化，PCB 和整把键盘都有可拖动的 3D 模型。
+本机预览：`hugo server -s docs`；推到 GitHub 后由 Actions 自动构建、检查、发布。
+
+**自动化**（`.github/workflows/`）：改了 `firmware/zmk-config/` → 云端编译固件，在 [Actions](https://github.com/BriceLucifer/keyboard/actions) 的 Artifacts 里下载 `firmware`；
+改了 `docs/` → 网站构建 + `check_site.py` 检查，通过才发布。
+
+**自己验证 PCB**：`python3 -m venv .venv && .venv/bin/pip install shapely`，然后
+`.venv/bin/python pcb/verify.py pcb/dist/index/circuit.json left`（右半把 `index` 换成 `right`），20 项检查。
 
 ---
 
@@ -22,12 +29,11 @@ ZMK 固件，Mac + Vim + Rime 键位（按这台 Mac 的按键重复、输入法
 
 ## 还差的任务（按顺序）
 
-### 1. 固件真正编译一次 ⬅ 下一步
-- [ ] 在 GitHub 建一个仓库，把 `firmware/zmk-config/` 的内容推上去，Actions 会自动编译
-- [ ] 确认三个产物都编译成功：`nexus42_left`（带 ZMK Studio）、`nexus42_right`、`settings_reset`
-- 现状：语法和引用已用 Zephyr 官方 dtlib 检查通过，但 Kconfig、驱动这类问题只有真正编译才会暴露
+### ~~1. 固件真正编译一次~~ ✅ 2026-12-07 完成
+- [x] 推到 GitHub，Actions 自动编译（`.github/workflows/firmware.yml`）
+- [x] 三个产物都编译成功：`nexus42_left`（带 ZMK Studio）、`nexus42_right`、`settings_reset`，3 / 3，用时 3 分 58 秒
 
-### 2. 下单 PCB（嘉立创）
+### 2. 下单 PCB（嘉立创）⬅ 下一步
 - [ ] 左右两半各一个订单：上传 `pcb/fab/<left|right>/gerbers.zip`，PCB 2 层、1.6mm、数量 5、过孔盖油
 - [ ] SMT：经济型，**贴装面选底面（Bottom）**，贴 2 片；BOM 传 `bom.csv`，坐标传 `cpl.csv`
 - [ ] **在贴片预览里看角度**：元件和焊盘方向一致就对；如果所有元件都歪了约 20°，换成 `cpl_alt_unmirrored.csv`

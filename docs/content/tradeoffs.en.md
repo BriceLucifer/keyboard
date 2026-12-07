@@ -22,6 +22,7 @@ Almost every step of building a keyboard has several viable paths. These are the
 | Firmware | ZMK | QMK |
 | Thumb keys | Dual-role, tuned per key | More keys, home row mods |
 | Backspace | Plain key, top right | Dual-role thumb key |
+| Repository | PCB, case, firmware and website in one repository | A separate zmk-config repository for the firmware |
 | Quality | Code checks + human checklist | Order a board and see |
 
 ## Flat split, 42 keys
@@ -112,6 +113,16 @@ To fit everything into 42 keys, thumb keys do double duty: tap for a key, hold f
 | The same position as on a MacBook, hold to repeat; the middle thumb key becomes a zero-delay Numbers key | Backspace means a pinky reach to the upper right, less relaxed than a thumb |
 
 This was the owner's idea, and it is simpler than my original "thumb Backspace, tap then hold to repeat".
+
+## One repository for everything, instead of a separate firmware repository
+
+ZMK's official template assumes a repository that holds only the firmware config. Here, PCB, case, firmware and website share one repository.
+
+| You get | You pay |
+|---|---|
+| One commit can change the PCB and the firmware together, so checks such as the end-to-end PCB → firmware trace always see the same version of the design; one link shows everything | ZMK's one-line official workflow can't be used as-is, so this project has its own copy of the official steps (only the paths differ); when ZMK updates its workflow, that has to be followed by hand |
+
+Details on [GitHub automation]({{< relref "github" >}}).
 
 ## Code checks + human checklist, instead of "order one and see"
 

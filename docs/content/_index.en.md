@@ -29,8 +29,10 @@ Every part of it is **written as code**:
 
 Every stage has automated checks, and whatever code cannot check is written down as a checklist for a human to confirm.
 
+The PCB's code was written by an AI (Claude) and then checked item by item by separate code: the whole left board is 173 lines of TypeScript, it passes 20 independent checks, and six kinds of board-killing errors were caught before ordering. **How it was done, where the evidence is, and how to verify it yourself**: see [An AI designed this circuit, in code]({{< relref "ai-pcb" >}}).
+
 ## Where it stands
 
-The design is complete and passes every code check. The PCB has not been ordered, the firmware has not been compiled for real, and the case has not been printed yet. See [Build & status]({{< relref "build" >}}) for details.
+The design is complete and passes every code check. The firmware has now been compiled for real in GitHub's cloud (3 / 3 builds succeeded), and this website is published automatically by GitHub Actions (see [GitHub automation]({{< relref "github" >}})). The PCB has not been ordered and the case has not been printed yet. See [Build & status]({{< relref "build" >}}) for details.
 
 ## Start reading here

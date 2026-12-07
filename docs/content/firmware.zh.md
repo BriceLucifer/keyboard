@@ -76,13 +76,13 @@ lt_spc: lt_spc {
 - 双功能键和组合键的属性名、取值都在 ZMK v0.3 官方定义文件里；故意写错一个属性名，这项检查会报错（已试过）；
 - 左右两半的设备树用 Zephyr 官方的 dtlib 解析通过。
 
-{{< note warn >}}
-**还没做的**：用 ZMK 真正编译一次。dtlib 能查语法和引用，但查不了 Kconfig、驱动这类只有编译时才暴露的问题。
+{{< note ok >}}
+**已经真正编译过**：dtlib 只能查语法和引用，查不了 Kconfig、驱动这类只有编译时才暴露的问题。2026-12-07 推到 GitHub 后，ZMK v0.3 第一次真正编译，左半、右半、settings_reset **3 / 3 全部成功**，用时 3 分 58 秒。经过见 [GitHub 自动化]({{< relref "github" >}})。
 {{< /note >}}
 
 ## 编译和刷机
 
-1. 在 GitHub 建一个仓库，把 `firmware/zmk-config/` 推上去，Actions 会自动编译，产出 `nexus42_left`（带 ZMK Studio）、`nexus42_right` 和 `settings_reset` 三个 `.uf2` 文件；
+1. 改了 `firmware/zmk-config/` 并推到 GitHub 后，Actions 会自动编译，产出 `nexus42_left`（带 ZMK Studio）、`nexus42_right` 和 `settings_reset` 三个 `.uf2` 文件：打开 [Actions](https://github.com/BriceLucifer/keyboard/actions) → **Firmware (ZMK)** → 最新一次成功的运行 → 页面底部 Artifacts 里下载 `firmware`；
 2. USB 接上一半，**快速按两下 XIAO 的复位键**（底板开窗处，用牙签按），电脑上会出现一个 U 盘；
 3. 把对应的 `.uf2` 拖进去，自动重启；
 4. 两半都刷好后，在 Mac 的蓝牙设置里配对 **nexus42**。
