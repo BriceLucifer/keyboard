@@ -9,7 +9,7 @@ __pycache__/
 
 # 第三方参考资料（规格书 PDF、厂商 3D 模型、Corne/ZMK 源码副本），版权不在本项目，不随仓库分发
 # Third-party reference downloads (datasheet PDF, vendor 3D models, Corne/ZMK source copies): not ours to redistribute
-vendor/
+/vendor/
 
 # 调试草稿 / debug scratch
 pcb/debug/
