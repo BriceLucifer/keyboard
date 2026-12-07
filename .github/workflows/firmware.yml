@@ -1,0 +1,110 @@
+# 固件：firmware/zmk-config/ 一有改动，就在 GitHub 的服务器上编译 ZMK；编译好的 .uf2 在这次运行页面底部的 Artifacts 里下载。
+# Firmware: whenever firmware/zmk-config/ changes, GitHub's servers compile ZMK; download the .uf2 files from the run's Artifacts.
+#
+# 步骤和 ZMK v0.3 官方 build-user-config.yml 一一对应。官方那份要求配置放在仓库根目录，
+# 这个仓库把 PCB、外壳、固件、文档放在一起，配置在 firmware/zmk-config/，所以照着官方步骤写了这一份，只改了路径。
+# Steps mirror ZMK v0.3's official build-user-config.yml, which expects the config at the repository root.
+# This repository keeps PCB, case, firmware and docs together, so the config lives in firmware/zmk-config/; only the paths differ.
+name: Firmware (ZMK)
+
+on:
+  push:
+    paths:
+      - "firmware/zmk-config/**"
+      - ".github/workflows/firmware.yml"
+  pull_request:
+    paths:
+      - "firmware/zmk-config/**"
+      - ".github/workflows/firmware.yml"
+  workflow_dispatch:
+
+env:
+  ZMK_CONFIG_DIR: firmware/zmk-config
+
+jobs:
+  matrix:
+    name: Read build.yaml
+    runs-on: ubuntu-latest
+    outputs:
+      build_matrix: ${{ steps.m.outputs.build_matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: |
+          echo "build_matrix=$(yq -oj -I0 "$ZMK_CONFIG_DIR/build.yaml")" >> "$GITHUB_OUTPUT"
+          yq -oj "$ZMK_CONFIG_DIR/build.yaml"
+
+  build:
+    name: Build ${{ matrix.shield }}
+    needs: matrix
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:stable
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.matrix.outputs.build_matrix) }}
+    env:
+      WS: /tmp/zmk-ws          # 独立的 west 工作区 / isolated west workspace
+      BUILD_DIR: /tmp/zmk-build
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Copy west manifest into an isolated workspace
+        run: |
+          mkdir -p "$WS/config"
+          cp -R "$ZMK_CONFIG_DIR/config/." "$WS/config/"
+
+      - name: Cache west modules (Zephyr, ZMK, HALs)
+        uses: actions/cache@v6
+        continue-on-error: true
+        with:
+          path: |
+            /tmp/zmk-ws/modules/
+            /tmp/zmk-ws/tools/
+            /tmp/zmk-ws/zephyr/
+            /tmp/zmk-ws/bootloader/
+            /tmp/zmk-ws/zmk/
+          key: zmk-west-${{ hashFiles('firmware/zmk-config/config/west.yml') }}
+          restore-keys: zmk-west-
+
+      - name: West init / update / zephyr-export
+        working-directory: /tmp/zmk-ws
+        run: |
+          west init -l "$WS/config"
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+
+      - name: West build (${{ matrix.shield }})
+        working-directory: /tmp/zmk-ws
+        run: |
+          set -x
+          west build -s zmk/app -d "$BUILD_DIR" -b "${{ matrix.board }}" \
+            ${{ matrix.snippet && format('-S {0}', matrix.snippet) || '' }} \
+            -- -DZMK_CONFIG="$WS/config" -DSHIELD="${{ matrix.shield }}" \
+               -DZMK_EXTRA_MODULES="$GITHUB_WORKSPACE/$ZMK_CONFIG_DIR" ${{ matrix.cmake-args }}
+
+      - name: Kconfig actually used
+        if: ${{ !cancelled() }}
+        run: grep -v -e "^#" -e "^$" "$BUILD_DIR/zephyr/.config" | sort || true
+
+      - name: Collect .uf2
+        run: |
+          mkdir -p "$BUILD_DIR/artifacts"
+          cp "$BUILD_DIR/zephyr/zmk.uf2" "$BUILD_DIR/artifacts/${{ matrix.shield }}-${{ matrix.board }}-zmk.uf2"
+          ls -l "$BUILD_DIR/artifacts"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: artifact-${{ matrix.shield }}
+          path: /tmp/zmk-build/artifacts
+
+  merge:
+    name: Merge into one "firmware" download
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/upload-artifact/merge@v7
+        with:
+          name: firmware
+          pattern: artifact-*
+          delete-merged: true

@@ -1,0 +1,892 @@
+models:
+    export:
+        models:
+            a:
+                models:
+                    a:
+                        models:
+                            a:
+                                models:
+                                    a:
+                                        models:
+                                            a:
+                                                models:
+                                                    a:
+                                                        models:
+                                                            a:
+                                                                models:
+                                                                    a:
+                                                                        models:
+                                                                            a:
+                                                                                models:
+                                                                                    a:
+                                                                                        models:
+                                                                                            a:
+                                                                                                models:
+                                                                                                    a:
+                                                                                                        models:
+                                                                                                            a:
+                                                                                                                models:
+                                                                                                                    a:
+                                                                                                                        models:
+                                                                                                                            a:
+                                                                                                                                models:
+                                                                                                                                    a:
+                                                                                                                                        models:
+                                                                                                                                            a:
+                                                                                                                                                models:
+                                                                                                                                                    a:
+                                                                                                                                                        models:
+                                                                                                                                                            a:
+                                                                                                                                                                models:
+                                                                                                                                                                    a:
+                                                                                                                                                                        models:
+                                                                                                                                                                            a:
+                                                                                                                                                                                models: {}
+                                                                                                                                                                                origin:
+                                                                                                                                                                                    - 0
+                                                                                                                                                                                    - 0
+                                                                                                                                                                            b:
+                                                                                                                                                                                paths:
+                                                                                                                                                                                    ShapeLine1:
+                                                                                                                                                                                        type: line
+                                                                                                                                                                                        origin:
+                                                                                                                                                                                            - 91.8908085
+                                                                                                                                                                                            - -105.678117
+                                                                                                                                                                                        end:
+                                                                                                                                                                                            - 105.678117
+                                                                                                                                                                                            - -108.1091915
+                                                                                                                                                                                    ShapeLine2:
+                                                                                                                                                                                        type: line
+                                                                                                                                                                                        origin:
+                                                                                                                                                                                            - 105.678117
+                                                                                                                                                                                            - -108.1091915
+                                                                                                                                                                                        end:
+                                                                                                                                                                                            - 108.1091915
+                                                                                                                                                                                            - -94.321883
+                                                                                                                                                                                    ShapeLine3:
+                                                                                                                                                                                        type: line
+                                                                                                                                                                                        origin:
+                                                                                                                                                                                            - 108.1091915
+                                                                                                                                                                                            - -94.321883
+                                                                                                                                                                                        end:
+                                                                                                                                                                                            - 94.321883
+                                                                                                                                                                                            - -91.8908085
+                                                                                                                                                                                    ShapeLine4:
+                                                                                                                                                                                        type: line
+                                                                                                                                                                                        origin:
+                                                                                                                                                                                            - 94.321883
+                                                                                                                                                                                            - -91.8908085
+                                                                                                                                                                                        end:
+                                                                                                                                                                                            - 91.8908085
+                                                                                                                                                                                            - -105.678117
+                                                                                                                                                                                origin:
+                                                                                                                                                                                    - 0
+                                                                                                                                                                                    - 0
+                                                                                                                                                                        origin:
+                                                                                                                                                                            - 0
+                                                                                                                                                                            - 0
+                                                                                                                                                                    b:
+                                                                                                                                                                        paths:
+                                                                                                                                                                            ShapeLine1:
+                                                                                                                                                                                type: line
+                                                                                                                                                                                origin:
+                                                                                                                                                                                    - 95.1901239
+                                                                                                                                                                                    - -86.9667697
+                                                                                                                                                                                end:
+                                                                                                                                                                                    - 108.9774324
+                                                                                                                                                                                    - -89.3978442
+                                                                                                                                                                            ShapeLine2:
+                                                                                                                                                                                type: line
+                                                                                                                                                                                origin:
+                                                                                                                                                                                    - 108.9774324
+                                                                                                                                                                                    - -89.3978442
+                                                                                                                                                                                end:
+                                                                                                                                                                                    - 111.40850689999999
+                                                                                                                                                                                    - -75.6105357
+                                                                                                                                                                            ShapeLine3:
+                                                                                                                                                                                type: line
+                                                                                                                                                                                origin:
+                                                                                                                                                                                    - 111.40850689999999
+                                                                                                                                                                                    - -75.6105357
+                                                                                                                                                                                end:
+                                                                                                                                                                                    - 97.6211984
+                                                                                                                                                                                    - -73.1794612
+                                                                                                                                                                            ShapeLine4:
+                                                                                                                                                                                type: line
+                                                                                                                                                                                origin:
+                                                                                                                                                                                    - 97.6211984
+                                                                                                                                                                                    - -73.1794612
+                                                                                                                                                                                end:
+                                                                                                                                                                                    - 95.1901239
+                                                                                                                                                                                    - -86.9667697
+                                                                                                                                                                        origin:
+                                                                                                                                                                            - 0
+                                                                                                                                                                            - 0
+                                                                                                                                                                origin:
+                                                                                                                                                                    - 0
+                                                                                                                                                                    - 0
+                                                                                                                                                            b:
+                                                                                                                                                                paths:
+                                                                                                                                                                    ShapeLine1:
+                                                                                                                                                                        type: line
+                                                                                                                                                                        origin:
+                                                                                                                                                                            - 98.4894393
+                                                                                                                                                                            - -68.2554224
+                                                                                                                                                                        end:
+                                                                                                                                                                            - 112.2767478
+                                                                                                                                                                            - -70.6864969
+                                                                                                                                                                    ShapeLine2:
+                                                                                                                                                                        type: line
+                                                                                                                                                                        origin:
+                                                                                                                                                                            - 112.2767478
+                                                                                                                                                                            - -70.6864969
+                                                                                                                                                                        end:
+                                                                                                                                                                            - 114.70782229999999
+                                                                                                                                                                            - -56.8991884
+                                                                                                                                                                    ShapeLine3:
+                                                                                                                                                                        type: line
+                                                                                                                                                                        origin:
+                                                                                                                                                                            - 114.70782229999999
+                                                                                                                                                                            - -56.8991884
+                                                                                                                                                                        end:
+                                                                                                                                                                            - 100.9205138
+                                                                                                                                                                            - -54.4681139
+                                                                                                                                                                    ShapeLine4:
+                                                                                                                                                                        type: line
+                                                                                                                                                                        origin:
+                                                                                                                                                                            - 100.9205138
+                                                                                                                                                                            - -54.4681139
+                                                                                                                                                                        end:
+                                                                                                                                                                            - 98.4894393
+                                                                                                                                                                            - -68.2554224
+                                                                                                                                                                origin:
+                                                                                                                                                                    - 0
+                                                                                                                                                                    - 0
+                                                                                                                                                        origin:
+                                                                                                                                                            - 0
+                                                                                                                                                            - 0
+                                                                                                                                                    b:
+                                                                                                                                                        paths:
+                                                                                                                                                            ShapeLine1:
+                                                                                                                                                                type: line
+                                                                                                                                                                origin:
+                                                                                                                                                                    - 110.6021558
+                                                                                                                                                                    - -108.9774324
+                                                                                                                                                                end:
+                                                                                                                                                                    - 124.3894643
+                                                                                                                                                                    - -111.40850689999999
+                                                                                                                                                            ShapeLine2:
+                                                                                                                                                                type: line
+                                                                                                                                                                origin:
+                                                                                                                                                                    - 124.3894643
+                                                                                                                                                                    - -111.40850689999999
+                                                                                                                                                                end:
+                                                                                                                                                                    - 126.8205388
+                                                                                                                                                                    - -97.6211984
+                                                                                                                                                            ShapeLine3:
+                                                                                                                                                                type: line
+                                                                                                                                                                origin:
+                                                                                                                                                                    - 126.8205388
+                                                                                                                                                                    - -97.6211984
+                                                                                                                                                                end:
+                                                                                                                                                                    - 113.0332303
+                                                                                                                                                                    - -95.1901239
+                                                                                                                                                            ShapeLine4:
+                                                                                                                                                                type: line
+                                                                                                                                                                origin:
+                                                                                                                                                                    - 113.0332303
+                                                                                                                                                                    - -95.1901239
+                                                                                                                                                                end:
+                                                                                                                                                                    - 110.6021558
+                                                                                                                                                                    - -108.9774324
+                                                                                                                                                        origin:
+                                                                                                                                                            - 0
+                                                                                                                                                            - 0
+                                                                                                                                                origin:
+                                                                                                                                                    - 0
+                                                                                                                                                    - 0
+                                                                                                                                            b:
+                                                                                                                                                paths:
+                                                                                                                                                    ShapeLine1:
+                                                                                                                                                        type: line
+                                                                                                                                                        origin:
+                                                                                                                                                            - 113.9014712
+                                                                                                                                                            - -90.2660851
+                                                                                                                                                        end:
+                                                                                                                                                            - 127.6887797
+                                                                                                                                                            - -92.69715959999999
+                                                                                                                                                    ShapeLine2:
+                                                                                                                                                        type: line
+                                                                                                                                                        origin:
+                                                                                                                                                            - 127.6887797
+                                                                                                                                                            - -92.69715959999999
+                                                                                                                                                        end:
+                                                                                                                                                            - 130.1198542
+                                                                                                                                                            - -78.9098511
+                                                                                                                                                    ShapeLine3:
+                                                                                                                                                        type: line
+                                                                                                                                                        origin:
+                                                                                                                                                            - 130.1198542
+                                                                                                                                                            - -78.9098511
+                                                                                                                                                        end:
+                                                                                                                                                            - 116.3325457
+                                                                                                                                                            - -76.4787766
+                                                                                                                                                    ShapeLine4:
+                                                                                                                                                        type: line
+                                                                                                                                                        origin:
+                                                                                                                                                            - 116.3325457
+                                                                                                                                                            - -76.4787766
+                                                                                                                                                        end:
+                                                                                                                                                            - 113.9014712
+                                                                                                                                                            - -90.2660851
+                                                                                                                                                origin:
+                                                                                                                                                    - 0
+                                                                                                                                                    - 0
+                                                                                                                                        origin:
+                                                                                                                                            - 0
+                                                                                                                                            - 0
+                                                                                                                                    b:
+                                                                                                                                        paths:
+                                                                                                                                            ShapeLine1:
+                                                                                                                                                type: line
+                                                                                                                                                origin:
+                                                                                                                                                    - 117.2007866
+                                                                                                                                                    - -71.5547378
+                                                                                                                                                end:
+                                                                                                                                                    - 130.9880951
+                                                                                                                                                    - -73.98581229999999
+                                                                                                                                            ShapeLine2:
+                                                                                                                                                type: line
+                                                                                                                                                origin:
+                                                                                                                                                    - 130.9880951
+                                                                                                                                                    - -73.98581229999999
+                                                                                                                                                end:
+                                                                                                                                                    - 133.4191696
+                                                                                                                                                    - -60.1985038
+                                                                                                                                            ShapeLine3:
+                                                                                                                                                type: line
+                                                                                                                                                origin:
+                                                                                                                                                    - 133.4191696
+                                                                                                                                                    - -60.1985038
+                                                                                                                                                end:
+                                                                                                                                                    - 119.6318611
+                                                                                                                                                    - -57.767429299999996
+                                                                                                                                            ShapeLine4:
+                                                                                                                                                type: line
+                                                                                                                                                origin:
+                                                                                                                                                    - 119.6318611
+                                                                                                                                                    - -57.767429299999996
+                                                                                                                                                end:
+                                                                                                                                                    - 117.2007866
+                                                                                                                                                    - -71.5547378
+                                                                                                                                        origin:
+                                                                                                                                            - 0
+                                                                                                                                            - 0
+                                                                                                                                origin:
+                                                                                                                                    - 0
+                                                                                                                                    - 0
+                                                                                                                            b:
+                                                                                                                                paths:
+                                                                                                                                    ShapeLine1:
+                                                                                                                                        type: line
+                                                                                                                                        origin:
+                                                                                                                                            - 130.35539219999998
+                                                                                                                                            - -106.3679012
+                                                                                                                                        end:
+                                                                                                                                            - 144.14270069999998
+                                                                                                                                            - -108.7989757
+                                                                                                                                    ShapeLine2:
+                                                                                                                                        type: line
+                                                                                                                                        origin:
+                                                                                                                                            - 144.14270069999998
+                                                                                                                                            - -108.7989757
+                                                                                                                                        end:
+                                                                                                                                            - 146.5737752
+                                                                                                                                            - -95.0116672
+                                                                                                                                    ShapeLine3:
+                                                                                                                                        type: line
+                                                                                                                                        origin:
+                                                                                                                                            - 146.5737752
+                                                                                                                                            - -95.0116672
+                                                                                                                                        end:
+                                                                                                                                            - 132.7864667
+                                                                                                                                            - -92.58059270000001
+                                                                                                                                    ShapeLine4:
+                                                                                                                                        type: line
+                                                                                                                                        origin:
+                                                                                                                                            - 132.7864667
+                                                                                                                                            - -92.58059270000001
+                                                                                                                                        end:
+                                                                                                                                            - 130.35539219999998
+                                                                                                                                            - -106.3679012
+                                                                                                                                origin:
+                                                                                                                                    - 0
+                                                                                                                                    - 0
+                                                                                                                        origin:
+                                                                                                                            - 0
+                                                                                                                            - 0
+                                                                                                                    b:
+                                                                                                                        paths:
+                                                                                                                            ShapeLine1:
+                                                                                                                                type: line
+                                                                                                                                origin:
+                                                                                                                                    - 133.6547076
+                                                                                                                                    - -87.6565539
+                                                                                                                                end:
+                                                                                                                                    - 147.4420161
+                                                                                                                                    - -90.0876284
+                                                                                                                            ShapeLine2:
+                                                                                                                                type: line
+                                                                                                                                origin:
+                                                                                                                                    - 147.4420161
+                                                                                                                                    - -90.0876284
+                                                                                                                                end:
+                                                                                                                                    - 149.8730906
+                                                                                                                                    - -76.3003199
+                                                                                                                            ShapeLine3:
+                                                                                                                                type: line
+                                                                                                                                origin:
+                                                                                                                                    - 149.8730906
+                                                                                                                                    - -76.3003199
+                                                                                                                                end:
+                                                                                                                                    - 136.08578210000002
+                                                                                                                                    - -73.86924540000001
+                                                                                                                            ShapeLine4:
+                                                                                                                                type: line
+                                                                                                                                origin:
+                                                                                                                                    - 136.08578210000002
+                                                                                                                                    - -73.86924540000001
+                                                                                                                                end:
+                                                                                                                                    - 133.6547076
+                                                                                                                                    - -87.6565539
+                                                                                                                        origin:
+                                                                                                                            - 0
+                                                                                                                            - 0
+                                                                                                                origin:
+                                                                                                                    - 0
+                                                                                                                    - 0
+                                                                                                            b:
+                                                                                                                paths:
+                                                                                                                    ShapeLine1:
+                                                                                                                        type: line
+                                                                                                                        origin:
+                                                                                                                            - 136.954023
+                                                                                                                            - -68.9452066
+                                                                                                                        end:
+                                                                                                                            - 150.7413315
+                                                                                                                            - -71.3762811
+                                                                                                                    ShapeLine2:
+                                                                                                                        type: line
+                                                                                                                        origin:
+                                                                                                                            - 150.7413315
+                                                                                                                            - -71.3762811
+                                                                                                                        end:
+                                                                                                                            - 153.17240600000002
+                                                                                                                            - -57.588972600000005
+                                                                                                                    ShapeLine3:
+                                                                                                                        type: line
+                                                                                                                        origin:
+                                                                                                                            - 153.17240600000002
+                                                                                                                            - -57.588972600000005
+                                                                                                                        end:
+                                                                                                                            - 139.38509750000003
+                                                                                                                            - -55.157898100000004
+                                                                                                                    ShapeLine4:
+                                                                                                                        type: line
+                                                                                                                        origin:
+                                                                                                                            - 139.38509750000003
+                                                                                                                            - -55.157898100000004
+                                                                                                                        end:
+                                                                                                                            - 136.954023
+                                                                                                                            - -68.9452066
+                                                                                                                origin:
+                                                                                                                    - 0
+                                                                                                                    - 0
+                                                                                                        origin:
+                                                                                                            - 0
+                                                                                                            - 0
+                                                                                                    b:
+                                                                                                        paths:
+                                                                                                            ShapeLine1:
+                                                                                                                type: line
+                                                                                                                origin:
+                                                                                                                    - 149.587684
+                                                                                                                    - -106.7127933
+                                                                                                                end:
+                                                                                                                    - 163.37499250000002
+                                                                                                                    - -109.1438678
+                                                                                                            ShapeLine2:
+                                                                                                                type: line
+                                                                                                                origin:
+                                                                                                                    - 163.37499250000002
+                                                                                                                    - -109.1438678
+                                                                                                                end:
+                                                                                                                    - 165.806067
+                                                                                                                    - -95.3565593
+                                                                                                            ShapeLine3:
+                                                                                                                type: line
+                                                                                                                origin:
+                                                                                                                    - 165.806067
+                                                                                                                    - -95.3565593
+                                                                                                                end:
+                                                                                                                    - 152.0187585
+                                                                                                                    - -92.9254848
+                                                                                                            ShapeLine4:
+                                                                                                                type: line
+                                                                                                                origin:
+                                                                                                                    - 152.0187585
+                                                                                                                    - -92.9254848
+                                                                                                                end:
+                                                                                                                    - 149.587684
+                                                                                                                    - -106.7127933
+                                                                                                        origin:
+                                                                                                            - 0
+                                                                                                            - 0
+                                                                                                origin:
+                                                                                                    - 0
+                                                                                                    - 0
+                                                                                            b:
+                                                                                                paths:
+                                                                                                    ShapeLine1:
+                                                                                                        type: line
+                                                                                                        origin:
+                                                                                                            - 152.8869994
+                                                                                                            - -88.001446
+                                                                                                        end:
+                                                                                                            - 166.67430790000003
+                                                                                                            - -90.4325205
+                                                                                                    ShapeLine2:
+                                                                                                        type: line
+                                                                                                        origin:
+                                                                                                            - 166.67430790000003
+                                                                                                            - -90.4325205
+                                                                                                        end:
+                                                                                                            - 169.10538240000002
+                                                                                                            - -76.645212
+                                                                                                    ShapeLine3:
+                                                                                                        type: line
+                                                                                                        origin:
+                                                                                                            - 169.10538240000002
+                                                                                                            - -76.645212
+                                                                                                        end:
+                                                                                                            - 155.3180739
+                                                                                                            - -74.2141375
+                                                                                                    ShapeLine4:
+                                                                                                        type: line
+                                                                                                        origin:
+                                                                                                            - 155.3180739
+                                                                                                            - -74.2141375
+                                                                                                        end:
+                                                                                                            - 152.8869994
+                                                                                                            - -88.001446
+                                                                                                origin:
+                                                                                                    - 0
+                                                                                                    - 0
+                                                                                        origin:
+                                                                                            - 0
+                                                                                            - 0
+                                                                                    b:
+                                                                                        paths:
+                                                                                            ShapeLine1:
+                                                                                                type: line
+                                                                                                origin:
+                                                                                                    - 156.18631480000002
+                                                                                                    - -69.2900987
+                                                                                                end:
+                                                                                                    - 169.97362330000004
+                                                                                                    - -71.7211732
+                                                                                            ShapeLine2:
+                                                                                                type: line
+                                                                                                origin:
+                                                                                                    - 169.97362330000004
+                                                                                                    - -71.7211732
+                                                                                                end:
+                                                                                                    - 172.40469780000004
+                                                                                                    - -57.9338647
+                                                                                            ShapeLine3:
+                                                                                                type: line
+                                                                                                origin:
+                                                                                                    - 172.40469780000004
+                                                                                                    - -57.9338647
+                                                                                                end:
+                                                                                                    - 158.6173893
+                                                                                                    - -55.5027902
+                                                                                            ShapeLine4:
+                                                                                                type: line
+                                                                                                origin:
+                                                                                                    - 158.6173893
+                                                                                                    - -55.5027902
+                                                                                                end:
+                                                                                                    - 156.18631480000002
+                                                                                                    - -69.2900987
+                                                                                        origin:
+                                                                                            - 0
+                                                                                            - 0
+                                                                                origin:
+                                                                                    - 0
+                                                                                    - 0
+                                                                            b:
+                                                                                paths:
+                                                                                    ShapeLine1:
+                                                                                        type: line
+                                                                                        origin:
+                                                                                            - 167.60443859999998
+                                                                                            - -113.9513397
+                                                                                        end:
+                                                                                            - 181.39174709999998
+                                                                                            - -116.3824142
+                                                                                    ShapeLine2:
+                                                                                        type: line
+                                                                                        origin:
+                                                                                            - 181.39174709999998
+                                                                                            - -116.3824142
+                                                                                        end:
+                                                                                            - 183.8228216
+                                                                                            - -102.5951057
+                                                                                    ShapeLine3:
+                                                                                        type: line
+                                                                                        origin:
+                                                                                            - 183.8228216
+                                                                                            - -102.5951057
+                                                                                        end:
+                                                                                            - 170.0355131
+                                                                                            - -100.16403120000001
+                                                                                    ShapeLine4:
+                                                                                        type: line
+                                                                                        origin:
+                                                                                            - 170.0355131
+                                                                                            - -100.16403120000001
+                                                                                        end:
+                                                                                            - 167.60443859999998
+                                                                                            - -113.9513397
+                                                                                origin:
+                                                                                    - 0
+                                                                                    - 0
+                                                                        origin:
+                                                                            - 0
+                                                                            - 0
+                                                                    b:
+                                                                        paths:
+                                                                            ShapeLine1:
+                                                                                type: line
+                                                                                origin:
+                                                                                    - 170.903754
+                                                                                    - -95.2399924
+                                                                                end:
+                                                                                    - 184.6910625
+                                                                                    - -97.6710669
+                                                                            ShapeLine2:
+                                                                                type: line
+                                                                                origin:
+                                                                                    - 184.6910625
+                                                                                    - -97.6710669
+                                                                                end:
+                                                                                    - 187.122137
+                                                                                    - -83.8837584
+                                                                            ShapeLine3:
+                                                                                type: line
+                                                                                origin:
+                                                                                    - 187.122137
+                                                                                    - -83.8837584
+                                                                                end:
+                                                                                    - 173.33482850000001
+                                                                                    - -81.45268390000001
+                                                                            ShapeLine4:
+                                                                                type: line
+                                                                                origin:
+                                                                                    - 173.33482850000001
+                                                                                    - -81.45268390000001
+                                                                                end:
+                                                                                    - 170.903754
+                                                                                    - -95.2399924
+                                                                        origin:
+                                                                            - 0
+                                                                            - 0
+                                                                origin:
+                                                                    - 0
+                                                                    - 0
+                                                            b:
+                                                                paths:
+                                                                    ShapeLine1:
+                                                                        type: line
+                                                                        origin:
+                                                                            - 174.2030694
+                                                                            - -76.5286451
+                                                                        end:
+                                                                            - 187.9903779
+                                                                            - -78.9597196
+                                                                    ShapeLine2:
+                                                                        type: line
+                                                                        origin:
+                                                                            - 187.9903779
+                                                                            - -78.9597196
+                                                                        end:
+                                                                            - 190.42145240000002
+                                                                            - -65.1724111
+                                                                    ShapeLine3:
+                                                                        type: line
+                                                                        origin:
+                                                                            - 190.42145240000002
+                                                                            - -65.1724111
+                                                                        end:
+                                                                            - 176.63414390000003
+                                                                            - -62.741336600000004
+                                                                    ShapeLine4:
+                                                                        type: line
+                                                                        origin:
+                                                                            - 176.63414390000003
+                                                                            - -62.741336600000004
+                                                                        end:
+                                                                            - 174.2030694
+                                                                            - -76.5286451
+                                                                origin:
+                                                                    - 0
+                                                                    - 0
+                                                        origin:
+                                                            - 0
+                                                            - 0
+                                                    b:
+                                                        paths:
+                                                            ShapeLine1:
+                                                                type: line
+                                                                origin:
+                                                                    - 185.8816655
+                                                                    - -119.7126745
+                                                                end:
+                                                                    - 199.668974
+                                                                    - -122.143749
+                                                            ShapeLine2:
+                                                                type: line
+                                                                origin:
+                                                                    - 199.668974
+                                                                    - -122.143749
+                                                                end:
+                                                                    - 202.1000485
+                                                                    - -108.3564405
+                                                            ShapeLine3:
+                                                                type: line
+                                                                origin:
+                                                                    - 202.1000485
+                                                                    - -108.3564405
+                                                                end:
+                                                                    - 188.31274000000002
+                                                                    - -105.92536600000001
+                                                            ShapeLine4:
+                                                                type: line
+                                                                origin:
+                                                                    - 188.31274000000002
+                                                                    - -105.92536600000001
+                                                                end:
+                                                                    - 185.8816655
+                                                                    - -119.7126745
+                                                        origin:
+                                                            - 0
+                                                            - 0
+                                                origin:
+                                                    - 0
+                                                    - 0
+                                            b:
+                                                paths:
+                                                    ShapeLine1:
+                                                        type: line
+                                                        origin:
+                                                            - 189.1809809
+                                                            - -101.0013272
+                                                        end:
+                                                            - 202.9682894
+                                                            - -103.4324017
+                                                    ShapeLine2:
+                                                        type: line
+                                                        origin:
+                                                            - 202.9682894
+                                                            - -103.4324017
+                                                        end:
+                                                            - 205.39936390000003
+                                                            - -89.6450932
+                                                    ShapeLine3:
+                                                        type: line
+                                                        origin:
+                                                            - 205.39936390000003
+                                                            - -89.6450932
+                                                        end:
+                                                            - 191.61205540000003
+                                                            - -87.21401870000001
+                                                    ShapeLine4:
+                                                        type: line
+                                                        origin:
+                                                            - 191.61205540000003
+                                                            - -87.21401870000001
+                                                        end:
+                                                            - 189.1809809
+                                                            - -101.0013272
+                                                origin:
+                                                    - 0
+                                                    - 0
+                                        origin:
+                                            - 0
+                                            - 0
+                                    b:
+                                        paths:
+                                            ShapeLine1:
+                                                type: line
+                                                origin:
+                                                    - 192.48029630000002
+                                                    - -82.2899799
+                                                end:
+                                                    - 206.26760480000002
+                                                    - -84.7210544
+                                            ShapeLine2:
+                                                type: line
+                                                origin:
+                                                    - 206.26760480000002
+                                                    - -84.7210544
+                                                end:
+                                                    - 208.69867930000004
+                                                    - -70.9337459
+                                            ShapeLine3:
+                                                type: line
+                                                origin:
+                                                    - 208.69867930000004
+                                                    - -70.9337459
+                                                end:
+                                                    - 194.91137080000004
+                                                    - -68.50267140000001
+                                            ShapeLine4:
+                                                type: line
+                                                origin:
+                                                    - 194.91137080000004
+                                                    - -68.50267140000001
+                                                end:
+                                                    - 192.48029630000002
+                                                    - -82.2899799
+                                        origin:
+                                            - 0
+                                            - 0
+                                origin:
+                                    - 0
+                                    - 0
+                            b:
+                                paths:
+                                    ShapeLine1:
+                                        type: line
+                                        origin:
+                                            - 161.00340359999998
+                                            - -134.111358
+                                        end:
+                                            - 174.7907121
+                                            - -136.54243250000002
+                                    ShapeLine2:
+                                        type: line
+                                        origin:
+                                            - 174.7907121
+                                            - -136.54243250000002
+                                        end:
+                                            - 177.2217866
+                                            - -122.75512400000001
+                                    ShapeLine3:
+                                        type: line
+                                        origin:
+                                            - 177.2217866
+                                            - -122.75512400000001
+                                        end:
+                                            - 163.43447809999998
+                                            - -120.32404950000002
+                                    ShapeLine4:
+                                        type: line
+                                        origin:
+                                            - 163.43447809999998
+                                            - -120.32404950000002
+                                        end:
+                                            - 161.00340359999998
+                                            - -134.111358
+                                origin:
+                                    - 0
+                                    - 0
+                        origin:
+                            - 0
+                            - 0
+                    b:
+                        paths:
+                            ShapeLine1:
+                                type: line
+                                origin:
+                                    - 180.0730872
+                                    - -138.0571292
+                                end:
+                                    - 193.0536611
+                                    - -143.3016215
+                            ShapeLine2:
+                                type: line
+                                origin:
+                                    - 193.0536611
+                                    - -143.3016215
+                                end:
+                                    - 198.29815340000002
+                                    - -130.3210476
+                            ShapeLine3:
+                                type: line
+                                origin:
+                                    - 198.29815340000002
+                                    - -130.3210476
+                                end:
+                                    - 185.31757950000002
+                                    - -125.0765553
+                            ShapeLine4:
+                                type: line
+                                origin:
+                                    - 185.31757950000002
+                                    - -125.0765553
+                                end:
+                                    - 180.0730872
+                                    - -138.0571292
+                        origin:
+                            - 0
+                            - 0
+                origin:
+                    - 0
+                    - 0
+            b:
+                paths:
+                    ShapeLine1:
+                        type: line
+                        origin:
+                            - 197.9056805
+                            - -145.881486
+                        end:
+                            - 209.5122065
+                            - -153.71018660000001
+                    ShapeLine2:
+                        type: line
+                        origin:
+                            - 209.5122065
+                            - -153.71018660000001
+                        end:
+                            - 217.3409071
+                            - -142.1036606
+                    ShapeLine3:
+                        type: line
+                        origin:
+                            - 217.3409071
+                            - -142.1036606
+                        end:
+                            - 205.7343811
+                            - -134.27496
+                    ShapeLine4:
+                        type: line
+                        origin:
+                            - 205.7343811
+                            - -134.27496
+                        end:
+                            - 197.9056805
+                            - -145.881486
+                origin:
+                    - 0
+                    - 0
+        origin:
+            - 0
+            - 0
+units: mm
+origin:
+    - 0
+    - 0

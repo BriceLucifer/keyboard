@@ -1,0 +1,15 @@
+{{- /* 3D 模型：src 必填；variants="标签|路径,标签|路径" 会生成切换按钮；orbit 初始视角；height 高度 */ -}}
+{{- $src := .Get "src" -}}
+<figure class="m3d">
+  <model-viewer src="{{ $src | relURL }}" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1.05" environment-image="neutral"
+    camera-orbit="{{ .Get "orbit" | default "0deg 58deg 78%" }}" interaction-prompt="none" alt="{{ .Get "alt" }}"
+    style="height:{{ .Get "height" | default "460px" }}"{{ if .Get "rotate" }} auto-rotate auto-rotate-delay="2500" rotation-per-second="10deg"{{ end }}><div slot="progress-bar"></div></model-viewer>
+  {{- with .Get "variants" }}
+  <div class="mv-btns" role="group">
+    {{- range $i, $v := split . "," }}{{ $p := split $v "|" }}
+    <button type="button" data-mv-src="{{ index $p 1 | relURL }}" aria-pressed="{{ if eq (index $p 1) $src }}true{{ else }}false{{ end }}">{{ index $p 0 }}</button>
+    {{- end }}
+  </div>
+  {{- end }}
+  <figcaption>{{ .Inner | markdownify }} <span class="hint">{{ site.Params.drag }}</span></figcaption>
+</figure>

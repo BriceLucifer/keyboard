@@ -1,0 +1,8 @@
+<header class="top"><div class="wrap topbar">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">nexus42</a>
+  <nav class="menu" aria-label="{{ if eq site.Language.Lang "zh" }}主导航{{ else }}Main{{ end }}">
+    {{ $cur := . }}
+    {{ range site.RegularPages.ByWeight }}<a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}
+  </nav>
+  <div class="lang">{{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>{{ end }}</div>
+</div></header>

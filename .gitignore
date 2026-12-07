@@ -1,0 +1,25 @@
+# 依赖：本机重新安装即可 / dependencies, reinstall locally
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# 第三方参考资料（规格书 PDF、厂商 3D 模型、Corne/ZMK 源码副本），版权不在本项目，不随仓库分发
+# Third-party reference downloads (datasheet PDF, vendor 3D models, Corne/ZMK source copies): not ours to redistribute
+vendor/
+
+# 调试草稿 / debug scratch
+pcb/debug/
+pcb/dist/debug/
+
+# Hugo 构建产物（docs/.gitignore 里也有）/ Hugo build output (also in docs/.gitignore)
+docs/public/
+docs/resources/
+docs/.hugo_build.lock
+
+# tscircuit 初始化时装的 AI 助手技能文件（第三方）/ AI-assistant skill files installed by tsci init (third-party)
+pcb/.claude/
+pcb/.agents/

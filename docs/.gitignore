@@ -1,0 +1,4 @@
+# Hugo 构建产物，随时可由 hugo -s docs 重新生成
+public/
+resources/
+.hugo_build.lock

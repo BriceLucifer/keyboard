@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · nexus42{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.tagline }}{{ end }}">
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .RelPermalink }}">
+{{ end }}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if or .IsHome (.HasShortcode "model") }}<script type="module" src="{{ "vendor/model-viewer/model-viewer.min.js" | relURL }}"></script>{{ end }}
+</head>
+<body>
+{{ partial "header.html" . }}
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="foot"><div class="wrap">
+  <p>{{ site.Params.status }}</p>
+  <p class="sub">{{ site.Params.foot }}</p>
+</div></footer>
+<script>
+// 窄屏上把 3D 模型拉远一点，免得两边被裁掉
+if (matchMedia('(max-width: 700px)').matches) {
+  document.querySelectorAll('model-viewer[data-orbit-narrow]').forEach(function (mv) { mv.setAttribute('camera-orbit', mv.dataset.orbitNarrow); });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-mv-src]'); if (!b) return;
+  var fig = b.closest('.m3d'), mv = fig.querySelector('model-viewer');
+  mv.src = b.dataset.mvSrc;
+  fig.querySelectorAll('[data-mv-src]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+});
+</script>
+</body>
+</html>

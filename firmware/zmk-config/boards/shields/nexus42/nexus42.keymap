@@ -1,0 +1,157 @@
+/*
+ * nexus42 键位（Mac + Vim + Rime 极客版）——由 firmware/gen_zmk.py 生成。
+ * 改键：改脚本里的 KEYMAP 后重新生成；或刷好固件后用 ZMK Studio（https://zmk.studio）实时改。
+ *
+ * 拇指：左 [Tab|按住 ⌃] ⌘ [空格|按住 NAV]    右 [回车|按住 SYM] [按住 NUM] [Tab|按住 ⌥]
+ * 退格在右上角（普通键，按住连删）；拇指双功能键想连续重复：先点一下，马上再按住
+ * ⌘Tab 切换应用：左拇指按住 ⌘，右拇指连点最外侧（Tab）
+ * 左上角 Esc、⇪ Caps（Rime 切中英）、左右 ⇧ 都是普通键，和 MacBook 键盘一样
+ * NAV：HJKL 方向，Y/O 按词，U/I 行首行尾，' 删一个词……  NAV+NUM = SYS（系统/窗口），NAV+SYM = ADJ
+ * 组合：J+K = Esc；空格+回车（两个内侧拇指）= Caps Word
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+
+#define BASE 0
+#define NAV 1
+#define SYM 2
+#define NUM 3
+#define SYS 4
+#define ADJ 5
+
+/ {
+    behaviors {
+        // 拇指双功能键。参数含义和取舍见 gen_zmk.py 里的 HOLD_TAPS
+        lt_spc: lt_spc {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            retro-tap;
+            bindings = <&mo>, <&kp>;
+        };
+        lt_ent: lt_ent {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&mo>, <&kp>;
+        };
+        mt_tab: mt_tab {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <125>;
+            bindings = <&kp>, <&kp>;
+        };
+        mt_alt: mt_alt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_adj {
+            if-layers = <NAV SYM>;
+            then-layer = <ADJ>;
+        };
+        tri_sys {
+            if-layers = <NAV NUM>;
+            then-layer = <SYS>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+        combo_esc {
+            timeout-ms = <40>;
+            key-positions = <19 20>;
+            bindings = <&kp ESC>;
+            layers = <BASE>;
+        };
+        combo_capsword {
+            timeout-ms = <40>;
+            key-positions = <38 39>;
+            bindings = <&caps_word>;
+            layers = <BASE>;
+            require-prior-idle-ms = <150>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        base_layer {
+            display-name = "BASE";
+            bindings = <
+                &kp ESC           &kp Q             &kp W             &kp E             &kp R             &kp T               &kp Y             &kp U             &kp I             &kp O             &kp P             &kp BSPC
+                &kp CAPS          &kp A             &kp S             &kp D             &kp F             &kp G               &kp H             &kp J             &kp K             &kp L             &kp SEMI          &kp SQT
+                &kp LSHFT         &kp Z             &kp X             &kp C             &kp V             &kp B               &kp N             &kp M             &kp COMMA         &kp DOT           &kp FSLH          &kp RSHFT
+                                                                      &mt_tab LCTRL TAB  &kp LGUI          &lt_spc NAV SPACE    &lt_ent SYM RET   &mo NUM           &mt_alt LALT TAB
+            >;
+        };
+
+        nav_layer {
+            display-name = "NAV";
+            bindings = <
+                &kp LC(SPACE)     &kp LG(W)         &kp LG(LS(LBKT))  &kp LG(LS(RBKT))  &kp LG(T)         &kp LG(LS(T))       &kp LA(LEFT)      &kp LG(LEFT)      &kp LG(RIGHT)     &kp LA(RIGHT)     &kp PG_UP         &kp DEL
+                &trans            &kp LCTRL         &kp LALT          &kp LGUI          &kp LSHFT         &caps_word          &kp LEFT          &kp DOWN          &kp UP            &kp RIGHT         &kp PG_DN         &kp LA(BSPC)
+                &trans            &kp LG(Z)         &kp LG(X)         &kp LG(C)         &kp LG(V)         &kp LG(LS(Z))       &kp LG(UP)        &kp LG(DOWN)      &kp LG(LBKT)      &kp LG(RBKT)      &kp LG(F)         &trans
+                                                                      &trans            &trans            &trans              &trans            &trans            &trans
+            >;
+        };
+
+        sym_layer {
+            display-name = "SYM";
+            bindings = <
+                &kp GRAVE         &kp EXCL          &kp AT            &kp HASH          &kp DLLR          &kp PRCNT           &kp CARET         &kp AMPS          &kp STAR          &kp LPAR          &kp RPAR          &kp BSPC
+                &kp TILDE         &kp MINUS         &kp EQUAL         &kp LBKT          &kp RBKT          &kp BSLH            &kp LBRC          &kp RBRC          &kp LT            &kp GT            &kp COLON         &kp DQT
+                &trans            &kp UNDER         &kp PLUS          &kp PIPE          &kp QMARK         &trans              &trans            &trans            &trans            &trans            &trans            &trans
+                                                                      &trans            &trans            &trans              &trans            &trans            &trans
+            >;
+        };
+
+        num_layer {
+            display-name = "NUM";
+            bindings = <
+                &trans            &kp N1            &kp N2            &kp N3            &kp N4            &kp N5              &kp N6            &kp N7            &kp N8            &kp N9            &kp N0            &trans
+                &trans            &kp F1            &kp F2            &kp F3            &kp F4            &kp F5              &kp F6            &kp F7            &kp F8            &kp F9            &kp F10           &kp F11
+                &trans            &kp C_PREV        &kp C_PP          &kp C_NEXT        &trans            &trans              &kp C_VOL_DN      &kp C_VOL_UP      &kp C_MUTE        &kp C_BRI_DN      &kp C_BRI_UP      &kp F12
+                                                                      &trans            &trans            &trans              &trans            &trans            &trans
+            >;
+        };
+
+        sys_layer {
+            display-name = "SYS";
+            bindings = <
+                &trans            &kp LG(SPACE)     &kp LC(LG(SPACE))  &kp LC(LG(Q))     &kp LG(LA(ESC))   &kp LG(LS(DOT))     &kp LC(LA(U))     &kp LC(LA(I))     &kp LC(LA(RET))   &kp LC(LA(C))     &kp LC(LA(LG(LEFT)))  &kp LC(LA(LG(RIGHT)))
+                &trans            &kp LG(LS(N3))    &kp LG(LS(N4))    &kp LG(LS(N5))    &kp LC(UP)        &kp LC(DOWN)        &kp LC(LA(LEFT))  &kp LC(LA(DOWN))  &kp LC(LA(UP))    &kp LC(LA(RIGHT))  &kp LC(LA(BSPC))  &trans
+                &trans            &kp LC(LEFT)      &kp LC(RIGHT)     &kp LG(F3)        &trans            &trans              &kp LC(LA(J))     &kp LC(LA(K))     &trans            &trans            &trans            &trans
+                                                                      &trans            &trans            &trans              &trans            &trans            &trans
+            >;
+        };
+
+        adj_layer {
+            display-name = "ADJ";
+            bindings = <
+                &bt BT_CLR        &bt BT_SEL 0      &bt BT_SEL 1      &bt BT_SEL 2      &bt BT_SEL 3      &bt BT_SEL 4        &out OUT_TOG      &out OUT_USB      &out OUT_BLE      &trans            &studio_unlock    &bootloader
+                &trans            &trans            &trans            &trans            &trans            &trans              &trans            &trans            &trans            &trans            &trans            &sys_reset
+                &trans            &trans            &trans            &trans            &trans            &trans              &trans            &trans            &trans            &trans            &trans            &trans
+                                                                      &trans            &trans            &trans              &trans            &trans            &trans
+            >;
+        };
+    };
+};

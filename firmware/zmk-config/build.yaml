@@ -1,0 +1,11 @@
+# GitHub Actions 编译矩阵：左半（主控，带 ZMK Studio）、右半、清除配对用的 settings_reset
+---
+include:
+  - board: seeeduino_xiao_ble
+    shield: nexus42_left
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+  - board: seeeduino_xiao_ble
+    shield: nexus42_right
+  - board: seeeduino_xiao_ble
+    shield: settings_reset

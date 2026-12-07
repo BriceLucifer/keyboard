@@ -1,0 +1,12 @@
+file_format: "1"
+id: nexus42
+name: nexus42
+type: shield
+url: https://github.com/
+requires: [seeed_xiao]
+features:
+  - keys
+  - studio
+siblings:
+  - nexus42_left
+  - nexus42_right

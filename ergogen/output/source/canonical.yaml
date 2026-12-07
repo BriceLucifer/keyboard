@@ -1,0 +1,105 @@
+meta:
+    engine: 4.3.0
+    name: nexus42
+    version: 0.1
+    author: yunxiang
+units:
+    kx: u
+    ky: u
+    hx: 0.5u
+    hy: 0.5u
+    mcu_x: u+0.5
+    mcu_y: -5.5
+    trrs_x: u+0.5
+    trrs_y: -31
+points:
+    zones:
+        matrix:
+            anchor:
+                rotate: -10
+                shift:
+                    - 100
+                    - -100
+            key:
+                tags:
+                    - key
+            columns:
+                outer:
+                    key:
+                        column_net: P21
+                pinky:
+                    key:
+                        column_net: P20
+                ring:
+                    key:
+                        stagger: 6
+                        column_net: P19
+                middle:
+                    key:
+                        stagger: 3
+                        column_net: P18
+                index:
+                    key:
+                        stagger: -4
+                        column_net: P15
+                inner:
+                    key:
+                        stagger: -2.5
+                        column_net: P14
+            rows:
+                bottom:
+                    row_net: P6
+                home:
+                    row_net: P5
+                top:
+                    row_net: P4
+        thumb:
+            anchor:
+                ref: matrix_index_bottom
+                shift:
+                    - -3
+                    - -21
+            key:
+                tags:
+                    - key
+                    - thumb
+            columns:
+                tuck:
+                    key:
+                        column_net: P18
+                home:
+                    key:
+                        spread: u
+                        splay: -12
+                        origin:
+                            - '-0.5kx'
+                            - '-0.5ky'
+                        column_net: P15
+                reach:
+                    key:
+                        spread: u
+                        splay: -12
+                        origin:
+                            - '-0.5kx'
+                            - '-0.5ky'
+                        column_net: P14
+            rows:
+                cluster:
+                    row_net: P7
+    mirror:
+        ref: matrix_inner_top
+        distance: 70
+outlines:
+    keycaps:
+        -
+            what: rectangle
+            where: /(matrix|thumb)_/
+            asym: both
+            size:
+                - kx-1
+                - ky-1
+    switches:
+        -
+            what: rectangle
+            where: /^(matrix|thumb)_/
+            size: 14

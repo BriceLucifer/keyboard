@@ -1,0 +1,55 @@
+#include <physical_layouts.dtsi>
+
+/ {
+    nexus42_layout: nexus42_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "nexus42";
+        transform = <&default_transform>;
+
+        // 由 firmware/gen_zmk.py 从 ergogen 按键坐标生成（1u = 19mm）
+        keys  //                     w   h     x     y     rot    rx    ry
+            = <&key_physical_attrs 100 100    35     0    1000    85    50>
+            , <&key_physical_attrs 100 100   133    17    1000   183    67>
+            , <&key_physical_attrs 100 100   237     4    1000   287    54>
+            , <&key_physical_attrs 100 100   338     5    1000   388    55>
+            , <&key_physical_attrs 100 100   433    44    1000   483    94>
+            , <&key_physical_attrs 100 100   529    74    1000   579   124>
+            , <&key_physical_attrs 100 100   898    74 (-1000)   948   124>
+            , <&key_physical_attrs 100 100   994    44 (-1000)  1044    94>
+            , <&key_physical_attrs 100 100  1089     5 (-1000)  1139    55>
+            , <&key_physical_attrs 100 100  1190     4 (-1000)  1240    54>
+            , <&key_physical_attrs 100 100  1294    17 (-1000)  1344    67>
+            , <&key_physical_attrs 100 100  1393     0 (-1000)  1443    50>
+            , <&key_physical_attrs 100 100    17    98    1000    67   148>
+            , <&key_physical_attrs 100 100   116   116    1000   166   166>
+            , <&key_physical_attrs 100 100   220   102    1000   270   152>
+            , <&key_physical_attrs 100 100   321   104    1000   371   154>
+            , <&key_physical_attrs 100 100   416   142    1000   466   192>
+            , <&key_physical_attrs 100 100   512   172    1000   562   222>
+            , <&key_physical_attrs 100 100   915   172 (-1000)   965   222>
+            , <&key_physical_attrs 100 100  1011   142 (-1000)  1061   192>
+            , <&key_physical_attrs 100 100  1106   104 (-1000)  1156   154>
+            , <&key_physical_attrs 100 100  1207   102 (-1000)  1257   152>
+            , <&key_physical_attrs 100 100  1311   116 (-1000)  1361   166>
+            , <&key_physical_attrs 100 100  1410    98 (-1000)  1460   148>
+            , <&key_physical_attrs 100 100     0   197    1000    50   247>
+            , <&key_physical_attrs 100 100    98   214    1000   148   264>
+            , <&key_physical_attrs 100 100   202   201    1000   252   251>
+            , <&key_physical_attrs 100 100   304   202    1000   354   252>
+            , <&key_physical_attrs 100 100   398   241    1000   448   291>
+            , <&key_physical_attrs 100 100   495   271    1000   545   321>
+            , <&key_physical_attrs 100 100   933   271 (-1000)   983   321>
+            , <&key_physical_attrs 100 100  1029   241 (-1000)  1079   291>
+            , <&key_physical_attrs 100 100  1124   202 (-1000)  1174   252>
+            , <&key_physical_attrs 100 100  1225   201 (-1000)  1275   251>
+            , <&key_physical_attrs 100 100  1329   214 (-1000)  1379   264>
+            , <&key_physical_attrs 100 100  1427   197 (-1000)  1477   247>
+            , <&key_physical_attrs 100 100   364   347    1000   414   397>
+            , <&key_physical_attrs 100 100   469   377    2200   519   427>
+            , <&key_physical_attrs 100 100   566   429    3400   616   479>
+            , <&key_physical_attrs 100 100   861   429 (-3400)   911   479>
+            , <&key_physical_attrs 100 100   958   377 (-2200)  1008   427>
+            , <&key_physical_attrs 100 100  1064   347 (-1000)  1114   397>
+            ;
+    };
+};

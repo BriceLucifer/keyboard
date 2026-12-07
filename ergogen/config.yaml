@@ -1,0 +1,92 @@
+# 分体 42 键（每边 3x6 + 3 拇指），MX 热插拔，Pro Micro RP2040，TRRS 连接
+meta:
+  engine: 4.3.0
+  name: nexus42
+  version: 0.1
+  author: yunxiang
+
+units:
+  # MX 键距 19mm（Ergogen 默认 u = 19）
+  kx: u
+  ky: u
+  # 半宽，给轮廓用
+  hx: 0.5u
+  hy: 0.5u
+  # 主控 Pro Micro（18x33），USB 朝上，顶端与键区上沿对齐
+  mcu_x: u+0.5
+  mcu_y: -5.5
+  # TRRS 插座，在主控下方，开口朝内侧
+  trrs_x: u+0.5
+  trrs_y: -31
+
+points:
+  zones:
+    matrix:
+      # 整个半边向内旋转 10°，打字时手腕更自然
+      anchor:
+        rotate: -10
+        shift: [100, -100]
+      key:
+        tags: [key]
+      columns:
+        outer:
+          key.column_net: P21
+        pinky:
+          key.column_net: P20
+        ring:
+          key.stagger: 6
+          key.column_net: P19
+        middle:
+          key.stagger: 3
+          key.column_net: P18
+        index:
+          key.stagger: -4
+          key.column_net: P15
+        inner:
+          key.stagger: -2.5
+          key.column_net: P14
+      rows:
+        bottom:
+          row_net: P6
+        home:
+          row_net: P5
+        top:
+          row_net: P4
+    thumb:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [-3, -21]
+      key:
+        tags: [key, thumb]
+      columns:
+        tuck:
+          key.column_net: P18
+        home:
+          key.spread: u
+          key.splay: -12
+          key.origin: [-0.5kx, -0.5ky]
+          key.column_net: P15
+        reach:
+          key.spread: u
+          key.splay: -12
+          key.origin: [-0.5kx, -0.5ky]
+          key.column_net: P14
+      rows:
+        cluster:
+          row_net: P7
+  mirror:
+    ref: matrix_inner_top
+    distance: 70
+
+outlines:
+  # 预览用：键帽 18x18 与轴孔 14x14
+  keycaps:
+    - what: rectangle
+      where: /(matrix|thumb)_/
+      asym: both
+      size: [kx-1, ky-1]
+  switches:
+    - what: rectangle
+      where: /^(matrix|thumb)_/
+      size: 14
+# 外壳/定位板轮廓和 3D 模型由 ../case/build.py 根据 points.yaml 生成

@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">{{ .Params.eyebrow }}</p>
+  <h1 class="big">nexus42</h1>
+  <p class="lead">{{ .Description }}</p>
+  <ul class="specs">{{ range .Params.specs }}<li>{{ . }}</li>{{ end }}</ul>
+</div>
+  <figure class="m3d hero3d">
+    <model-viewer src="{{ .Params.hero_model | relURL }}" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="10deg"
+      camera-orbit="0deg 62deg 62%" data-orbit-narrow="0deg 62deg 108%" min-camera-orbit="auto 10deg auto" shadow-intensity="1.1" shadow-softness="0.8" exposure="1.05"
+      environment-image="neutral" interaction-prompt="none" alt="{{ .Params.hero_alt }}"><div slot="progress-bar"></div></model-viewer>
+    <figcaption class="wrap">{{ .Params.hero_caption }} <span class="hint">{{ site.Params.drag }}</span></figcaption>
+  </figure>
+</section>
+<div class="wrap home">
+  <div class="prose">{{ .Content }}</div>
+  <div class="cards">
+    {{ range site.RegularPages.ByWeight }}
+    <a class="card" href="{{ .RelPermalink }}"><b>{{ .LinkTitle }}</b><span>{{ .Description }}</span></a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,17 @@
+#include "nexus42.dtsi"
+
+&default_transform {
+    col-offset = <6>;
+};
+
+// 右半是镜像：键位表从左到右 = 内侧 → 外侧 = COL5..COL0 = D5..D0
+&kscan0 {
+    col-gpios
+        = <&xiao_d 5 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 4 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 3 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 2 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 1 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 0 GPIO_ACTIVE_HIGH>
+        ;
+};

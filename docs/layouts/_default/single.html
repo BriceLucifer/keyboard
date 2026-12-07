@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="page">
+  <header class="phead wrap">
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="wrap pbody{{ if .Params.wide }} wide{{ end }}">
+    {{ if and (gt .WordCount 600) (not .Params.notoc) }}<aside class="toc"><p>{{ site.Params.toc }}</p>{{ .TableOfContents }}</aside>{{ end }}
+    <div class="prose">{{ .Content }}</div>
+  </div>
+  {{- $pages := site.RegularPages.ByWeight -}}
+  {{- $i := 0 -}}{{- range $k, $p := $pages }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end -}}
+  <nav class="pn wrap">
+    {{ if gt $i 0 }}{{ with index $pages (sub $i 1) }}<a class="prev" href="{{ .RelPermalink }}"><small>{{ site.Params.prev }}</small>← {{ .LinkTitle }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+    {{ if lt (add $i 1) (len $pages) }}{{ with index $pages (add $i 1) }}<a class="next" href="{{ .RelPermalink }}"><small>{{ site.Params.next }}</small>{{ .LinkTitle }} →</a>{{ end }}{{ end }}
+  </nav>
+</article>
+{{ end }}

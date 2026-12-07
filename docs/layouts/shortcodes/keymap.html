@@ -1,0 +1,2 @@
+{{- $f := printf "gen/keymaps/%s/%s.svg" .Page.Language.Lang (.Get 0) -}}
+{{- with resources.Get $f }}<div class="kbfig">{{ .Content | safeHTML }}</div>{{ else }}{{ errorf "缺少 %s：先运行 docs/gen_assets.py" $f }}{{ end -}}

@@ -1,0 +1,1 @@
+<figure class="fig {{ .Get "bg" | default "light" }}"><img src="{{ .Get "src" | relURL }}" alt="{{ .Get "alt" }}" loading="lazy">{{ with .Inner }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>

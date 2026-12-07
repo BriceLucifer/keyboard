@@ -1,0 +1,66 @@
+# 文档站：docs/ 一有改动，就用 Hugo 构建、跑 check_site.py 检查，通过后发布到 GitHub Pages。
+# Docs site: whenever docs/ changes, build it with Hugo, run check_site.py, and publish to GitHub Pages if the checks pass.
+#
+# 素材（键位图、图片、3D 模型）由本机的 docs/gen_assets.py 从设计文件生成后提交进仓库，
+# 这里不重跑整条 PCB 流水线，只构建网页。检查失败时不会发布，线上保持上一版。
+# Assets (keymap diagrams, images, 3D models) are generated locally by docs/gen_assets.py and committed;
+# this workflow only builds the pages. If a check fails nothing is published and the live site stays as it was.
+name: Website (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.171.1      # 和本机 Homebrew 的版本一致 / same as the local Homebrew Hugo
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Hugo ${{ env.HUGO_VERSION }}
+        run: |
+          curl -sSL -o "$RUNNER_TEMP/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          hugo version
+
+      - uses: actions/configure-pages@v6
+
+      # 不传 --baseURL：hugo.toml 用 relativeURLs，所有链接都是相对路径，放在 /keyboard/ 子路径下也能用。
+      # 传了反而会生成 ./keyboard/... 这样的错链接（check_site.py 在本机就抓到过）。
+      # No --baseURL: hugo.toml uses relativeURLs, so every link is relative and works under the /keyboard/ subpath.
+      # Passing it produces broken ./keyboard/... links (check_site.py caught this locally).
+      - name: Build site
+        run: hugo -s docs
+
+      - name: Check site (page pairs, links, translation, 3D models)
+        run: python3 docs/check_site.py
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
